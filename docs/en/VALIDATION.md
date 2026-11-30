@@ -2,7 +2,17 @@
 
 [English](VALIDATION.md) | [中文](../zh/VALIDATION.md)
 
-The current compatibility checkpoint was checked on Windows on 2026-11-11 with the official current moonc 0.10.20 SDK and the supported minimum 0.10.18. Historical measurements below retain their own source, toolchain and adapter records.
+The current checkpoint targets MoonBit 1.0 RC1 and was checked on Windows on 2026-11-30. Historical measurements below retain their own source, toolchain and adapter records.
+
+## MoonBit 1.0 RC1 alignment, 2026-11-30
+
+Version 0.3.0 targets `moonc v1.0.0-rc1+3c0520448 (2026-11-26)`, with moon/moonrun `0.1.20261126 (ccd306a 2026-11-26)`. The [official announcement](https://www.moonbitlang.com/blog/moonbit-1-0-rc) identifies this as a release candidate. The minimum compiler is now `1.0.0-rc1`; 0.2.4 retains the earlier compiler compatibility.
+
+All four declared core targets — Wasm, Wasm GC, JS and Native — pass checking, release builds, all 118 tests and the CLI example. Browser tests pass 102 cases / 651 assertions; the compiled geo 0.1.3 bridge passes five cases / 405 assertions; the locked dependency install and production build pass. The actual 0.10.20 SDK is rejected by the new build gate. Two gate tests cover RC1, later RC/final version strings, earlier prereleases and unrecognized output.
+
+The formatter migrates 60 type declarations to `#derive`. Both JS bridge packages now declare `pkgtype(kind: "foreign_library")` and use source-level `#export_name`, preserving the 23 browser and 11 comparison entry points. The root public `.mbti` interfaces remain unchanged. Root JS checking reports no warnings after migration. Neither core runtime dependencies nor the pinned geo 0.1.3 / x 0.5.1 comparison dependencies need upgrading. The browser bridge remains JS-only; Windows Native uses the existing process-local MSVC setup.
+
+CI continues testing the official current SDK and enforcing the compiler minimum, and now also checks `moon fmt --check` plus regenerated public interfaces. The local browser SDK configuration was moved from 0.10.20 to 1.0 RC1, so CLI and browser builds use the same compiler. Earlier benchmark artifacts retain their original compiler and bridge hashes; this migration does not generate new performance scores.
 
 ## 0.2.4 registry publication, 2026-11-11
 

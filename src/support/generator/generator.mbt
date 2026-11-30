@@ -1,8 +1,9 @@
 ///|
 /// Deterministic Linear Congruential Generator (LCG).
+#derive(Eq, Debug, Default)
 pub struct Rng {
   mut state : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs an Rng with initial seed.

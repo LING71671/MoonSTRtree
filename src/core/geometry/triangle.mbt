@@ -20,6 +20,7 @@ fn max3(a : Double, b : Double, c : Double) -> Double {
 
 ///|
 /// 3D Triangle represented by three 3D vertices in continuous space.
+#derive(Eq, Debug, Default)
 pub struct Triangle3D {
   p0_x : Double
   p0_y : Double
@@ -30,7 +31,7 @@ pub struct Triangle3D {
   p2_x : Double
   p2_y : Double
   p2_z : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new Triangle3D with vertices (p0, p1, p2).

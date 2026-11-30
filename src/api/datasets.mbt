@@ -1,8 +1,9 @@
 ///|
 /// Deterministic Linear Congruential Generator.
+#derive(Eq, Debug, Default)
 pub struct Rng {
   priv inner : @generator.Rng
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs an Rng with initial seed.

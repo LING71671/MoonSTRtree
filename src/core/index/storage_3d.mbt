@@ -1,5 +1,6 @@
 ///|
 /// Packed 3D spatial index tree with contiguous flat array storage.
+#derive(Eq, Debug, Default)
 pub struct StrTree3D {
   priv boxes_min_x : Array[Double]
   priv boxes_min_y : Array[Double]
@@ -17,7 +18,7 @@ pub struct StrTree3D {
   priv height : Int32
   priv node_capacity : Int32
   priv root_index : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed 3D StrTree from an array of (Box3D, ID) pairs and optional node capacity.

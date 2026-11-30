@@ -1,5 +1,6 @@
 ///|
 /// Axis-Aligned Spatiotemporal Bounding Box (4D Hypervolume) in continuous (x, y, z, t) space.
+#derive(Eq, Debug, Default)
 pub struct Box4D {
   min_x : Double
   min_y : Double
@@ -9,7 +10,7 @@ pub struct Box4D {
   max_y : Double
   max_z : Double
   max_t : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new normalized Box4D where min <= max along each axis.

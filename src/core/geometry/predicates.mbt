@@ -1,5 +1,6 @@
 ///|
 /// Named spatial predicates for Dimensionally Extended 9-Intersection Model (DE-9IM).
+#derive(Eq, Debug)
 pub(all) enum SpatialPredicate {
   Intersects
   Contains
@@ -10,7 +11,7 @@ pub(all) enum SpatialPredicate {
   Equals
   Covers
   CoveredBy
-} derive(Eq, Debug)
+}
 
 ///|
 /// Parses a string representation into a SpatialPredicate.

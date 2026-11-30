@@ -1,5 +1,6 @@
 ///|
 /// Diagnostic statistics for a packed 3D StrTree.
+#derive(Eq, Debug, Default)
 pub struct TreeStats3D {
   num_items : Int32
   num_nodes : Int32
@@ -10,7 +11,7 @@ pub struct TreeStats3D {
   branch_nodes : Int32
   total_edges : Int32
   estimated_memory_bytes : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Computes structural diagnostic metrics for 3D StrTree.

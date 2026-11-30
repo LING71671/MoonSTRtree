@@ -1,9 +1,10 @@
 ///|
 /// Packed 3D spatial index for polygonal triangle meshes with accelerated ray-tracing and segment intersection.
+#derive(Eq, Debug, Default)
 pub struct StrMeshTree3D {
   triangles : Array[@geometry.Triangle3D]
   tree : StrTree3D
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed 3D mesh index from an array of Triangle3D primitives.

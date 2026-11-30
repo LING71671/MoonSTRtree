@@ -1,5 +1,6 @@
 ///|
 /// Packed 2D spatial index tree with contiguous flat array storage.
+#derive(Eq, Debug, Default)
 pub struct StrTree {
   priv boxes_min_x : Array[Double]
   priv boxes_min_y : Array[Double]
@@ -14,7 +15,7 @@ pub struct StrTree {
   priv num_items : Int32
   priv height : Int32
   priv contiguous_leaves : Bool
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed StrTree from an array of (Rect, ID) pairs and node capacity.

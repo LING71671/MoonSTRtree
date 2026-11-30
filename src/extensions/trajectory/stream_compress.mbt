@@ -14,13 +14,14 @@
 
 ///|
 /// Online streaming trajectory compressor performing real-time decimation against error tolerance.
+#derive(Eq, Debug)
 pub struct StreamingTrajectoryCompressor {
   epsilon : Double
   use_sed : Bool
   mut buffer : Array[TrajectoryPoint]
   emitted : Array[TrajectoryPoint]
   mut total_received : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 /// Instantiates an online trajectory compressor with error bound epsilon and optional SED calculation.

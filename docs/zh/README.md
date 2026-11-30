@@ -8,11 +8,11 @@
 
 <p align="center"><a href="../../README.md">English</a> | <a href="README.md">中文</a> | <a href="https://ling71671.github.io/MoonSTRtree/">在线演示</a> | <a href="#快速使用">快速使用</a> | <a href="API_SPECIFICATION.md">接口</a> | <a href="ARCHITECTURE.md">架构</a></p>
 
-需要 **moonc 0.10.18 或更新版本**；请用 `moonc -v` 检查编译器版本。
+需要 **MoonBit 1.0 RC1 或更新版本**（`moonc >= 1.0.0-rc1`），使用 `moon version --all` 同时核对编译器与 CLI。[官方 1.0 公告](https://www.moonbitlang.com/blog/moonbit-1-0-rc)当前发布的是候选版，本项目以该编译器为适配目标。
 
-2026-11-11 已验证 **moonc 0.10.20**（`65efd5b93`，2026-11-05）及 **moon / moonrun 0.1.20261104**（`940aa18`），也验证了最低版本 0.10.18。完整 `moon version --all` 输出及命令结果保存在[兼容性记录](VALIDATION.md#工具链兼容性检查2026-11-11)。
+0.3.0 迁移使用 **moonc v1.0.0-rc1+3c0520448**（2026-11-26）及 **moon / moonrun 0.1.20261126**（`ccd306a`），源码改用 `#derive` 属性和显式外部库导出，保留 MoonBit 公开 API 名称与 JS 导出名称。仍使用 1.0 之前编译器的项目请保留库版本 0.2.4，旧版检查结果继续保存在[验证记录](VALIDATION.md)。
 
-当前 SDK 请使用 **0.2.4**，该版本修复了编译器改变数组布局后 0.2.3 的 JS 查询故障。核心支持 Wasm、Wasm GC、JavaScript 和 Native，网页桥接仅支持 JavaScript。Windows Native 需要 Visual Studio C++ 工具与 Windows SDK，详见[环境配置](DEVELOPMENT.md#windows-native)。
+核心支持 Wasm、Wasm GC、JavaScript 和 Native，网页桥接仅支持 JavaScript。Windows Native 需要 Visual Studio C++ 工具与 Windows SDK，详见[环境配置](DEVELOPMENT.md#windows-native)。
 
 ## 快速使用
 
@@ -23,10 +23,10 @@ moon check
 moon run cmd/main --target js
 ```
 
-以上命令验证源码检出并运行使用同一包的 CLI。已有 MoonBit 项目可添加 0.2.4 依赖：
+以上命令验证源码检出并运行使用同一包的 CLI。已有 MoonBit 项目可添加 0.3.0 依赖：
 
 ```powershell
-moon add LING71671/moon_strtree@0.2.4
+moon add LING71671/moon_strtree@0.3.0
 ```
 
 随后在 `moon.pkg` 使用以下包别名：

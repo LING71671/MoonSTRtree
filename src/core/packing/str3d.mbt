@@ -1,9 +1,10 @@
 ///|
 /// Spatial 3D item representing an input Box3D and object ID.
+#derive(Eq, Debug, Default)
 pub struct STRItem3D {
   box : @geometry.Box3D
   id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new STRItem3D.
@@ -13,11 +14,12 @@ pub fn STRItem3D::new(box : @geometry.Box3D, id : Int32) -> STRItem3D {
 
 ///|
 /// Internal or leaf node representation during 3D STR partitioning.
+#derive(Eq, Debug, Default)
 pub struct STRNode3D {
   box : @geometry.Box3D
   children : Array[Int32]
   item_id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new STRNode3D.
@@ -37,12 +39,13 @@ pub fn STRNode3D::is_leaf_item(self : STRNode3D) -> Bool {
 
 ///|
 /// Result of 3D STR bulk loading hierarchy construction.
+#derive(Eq, Debug, Default)
 pub struct STRBuildResult3D {
   nodes : Array[STRNode3D]
   root_index : Int32
   height : Int32
   num_items : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Computes integer cube root for non-negative integers.

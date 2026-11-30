@@ -1,4 +1,5 @@
 ///|
+#export_name("build_index_3d")
 pub fn build_index_3d(
   coordinates : FixedArray[Double],
   capacity : Int32,
@@ -24,6 +25,7 @@ pub fn build_index_3d(
 }
 
 ///|
+#export_name("query_range_3d")
 pub fn query_range_3d(
   tree : @tree.StrTree3D,
   x1 : Double,
@@ -37,6 +39,7 @@ pub fn query_range_3d(
 }
 
 ///|
+#export_name("query_point_3d")
 pub fn query_point_3d(
   tree : @tree.StrTree3D,
   x : Double,
@@ -47,6 +50,7 @@ pub fn query_point_3d(
 }
 
 ///|
+#export_name("query_knn_3d")
 pub fn query_knn_3d(
   tree : @tree.StrTree3D,
   x : Double,
@@ -58,6 +62,7 @@ pub fn query_knn_3d(
 }
 
 ///|
+#export_name("query_sphere")
 pub fn query_sphere(
   tree : @tree.StrTree3D,
   x : Double,
@@ -69,6 +74,7 @@ pub fn query_sphere(
 }
 
 ///|
+#export_name("query_segment_3d")
 pub fn query_segment_3d(
   tree : @tree.StrTree3D,
   x1 : Double,
@@ -82,6 +88,7 @@ pub fn query_segment_3d(
 }
 
 ///|
+#export_name("index_stats_3d")
 pub fn index_stats_3d(tree : @tree.StrTree3D) -> FixedArray[Double] {
   let stats = tree.stats()
   [
@@ -95,6 +102,7 @@ pub fn index_stats_3d(tree : @tree.StrTree3D) -> FixedArray[Double] {
 
 ///|
 /// Internal volumes are [minX,minY,minZ,maxX,maxY,maxZ,depth].
+#export_name("index_boxes_3d")
 pub fn index_boxes_3d(tree : @tree.StrTree3D) -> FixedArray[Double] {
   let boxes : Array[Double] = []
   if tree.num_items() == 0 {

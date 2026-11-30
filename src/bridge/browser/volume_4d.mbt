@@ -1,4 +1,5 @@
 ///|
+#export_name("build_index_4d")
 pub fn build_index_4d(
   coordinates : FixedArray[Double],
   capacity : Int32,
@@ -26,6 +27,7 @@ pub fn build_index_4d(
 }
 
 ///|
+#export_name("query_range_4d")
 pub fn query_range_4d(
   tree : @tree.StrTree4D,
   x1 : Double,
@@ -41,6 +43,7 @@ pub fn query_range_4d(
 }
 
 ///|
+#export_name("query_point_4d")
 pub fn query_point_4d(
   tree : @tree.StrTree4D,
   x : Double,
@@ -52,6 +55,7 @@ pub fn query_point_4d(
 }
 
 ///|
+#export_name("query_time_slice")
 pub fn query_time_slice(
   tree : @tree.StrTree4D,
   t : Double,
@@ -68,6 +72,7 @@ pub fn query_time_slice(
 }
 
 ///|
+#export_name("index_stats_4d")
 pub fn index_stats_4d(tree : @tree.StrTree4D) -> FixedArray[Double] {
   let stats = tree.stats()
   [
@@ -81,6 +86,7 @@ pub fn index_stats_4d(tree : @tree.StrTree4D) -> FixedArray[Double] {
 
 ///|
 /// Internal bounds are [minX,minY,minZ,minT,maxX,maxY,maxZ,maxT,depth].
+#export_name("index_boxes_4d")
 pub fn index_boxes_4d(tree : @tree.StrTree4D) -> FixedArray[Double] {
   let boxes : Array[Double] = []
   if tree.num_items() == 0 {

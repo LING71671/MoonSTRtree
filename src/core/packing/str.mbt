@@ -1,9 +1,10 @@
 ///|
 /// Spatial item representing an input geometry bound and object ID.
+#derive(Eq, Debug, Default)
 pub struct STRItem {
   rect : @geometry.Rect
   id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new STRItem.
@@ -13,11 +14,12 @@ pub fn STRItem::new(rect : @geometry.Rect, id : Int32) -> STRItem {
 
 ///|
 /// Internal or leaf node representation during STR partitioning.
+#derive(Eq, Debug, Default)
 pub struct STRNode {
   rect : @geometry.Rect
   children : Array[Int32]
   item_id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new STRNode.
@@ -37,12 +39,13 @@ pub fn STRNode::is_leaf_item(self : STRNode) -> Bool {
 
 ///|
 /// Result of STR bulk loading hierarchy construction.
+#derive(Eq, Debug, Default)
 pub struct STRBuildResult {
   nodes : Array[STRNode]
   root_index : Int32
   height : Int32
   num_items : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Computes integer square root using Newton's method.

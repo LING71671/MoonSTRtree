@@ -1,21 +1,23 @@
 ///|
 /// Legacy DBSCAN result. labels is indexed by non-negative item ID.
+#derive(Eq, Debug, Default)
 pub struct ClusterResult {
   labels : Array[Int32]
   num_clusters : Int32
   num_noise : Int32
   cluster_sizes : Array[Int32]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// DBSCAN result with one label per stored item, including duplicate or sparse IDs.
+#derive(Eq, Debug, Default)
 pub struct CompactClusterResult {
   item_ids : Array[Int32]
   labels : Array[Int32]
   num_clusters : Int32
   num_noise : Int32
   cluster_sizes : Array[Int32]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Expands each point at most once and keeps the pending queue bounded by item count.

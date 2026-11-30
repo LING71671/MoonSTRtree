@@ -1,9 +1,10 @@
 ///|
 /// A 2D point coordinate representing a polygon vertex.
+#derive(Eq, Debug, Default)
 pub struct Point2D {
   x : Double
   y : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Creates a new 2D point coordinate.
@@ -21,9 +22,10 @@ pub fn Point2D::distance_to(self : Point2D, other : Point2D) -> Double {
 
 ///|
 /// A 2D polygonal planar curve or ring defined by sequential vertices.
+#derive(Eq, Debug, Default)
 pub struct Polygon2D {
   vertices : Array[Point2D]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Creates a new Polygon2D from an ordered array of 2D vertices.
@@ -106,9 +108,10 @@ pub fn Polygon2D::clip_convex(
 
 ///|
 /// A packed spatial index managing collections of 2D polygonal planar shapes.
+#derive(Eq, Debug, Default)
 pub struct StrPolygonIndex {
   priv inner : @polygon.StrPolygonIndex
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed StrPolygonIndex from an array of 2D polygons and optional node capacity.

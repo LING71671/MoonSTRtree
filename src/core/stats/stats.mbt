@@ -1,5 +1,6 @@
 ///|
 /// Comprehensive structural and memory diagnostics for a packed StrTree.
+#derive(Eq, Debug, Default)
 pub struct TreeStats {
   num_items : Int32
   num_nodes : Int32
@@ -10,7 +11,7 @@ pub struct TreeStats {
   branch_nodes : Int32
   total_edges : Int32
   estimated_memory_bytes : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Returns root bounding box of the indexed tree.

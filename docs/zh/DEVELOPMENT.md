@@ -60,13 +60,13 @@ pnpm build
 
 ## 编译器要求
 
-使用 moonc 0.10.18 或更高版本，以 `moonc -v` 核对。网页构建脚本强制检查最低版本。根目录可放置被 Git 忽略的 `.moon-toolchain.json`，内容为 `{ "home": "<独立 SDK 根目录>" }`，也可设置 MOON_HOME；CI 直接使用 PATH 中安装的 SDK。实测导出保留编译器版本和源代码 SHA-256。
+使用 MoonBit 1.0 RC1 或更高版本（`moonc >= 1.0.0-rc1`），检查前执行 `moon version --all`。网页构建脚本拒绝 1.0 之前的编译器及早于 RC1 的 1.0 预发布版。根目录可放置被 Git 忽略的 `.moon-toolchain.json`，内容为 `{ "home": "<独立 SDK 根目录>" }`，也可设置 MOON_HOME，均须指向兼容 1.0 的 SDK；CI 使用 PATH 中安装的 SDK。实测导出保留编译器版本和源代码 SHA-256。
 
-2026-11-11 兼容性检查使用官方当前 SDK：moonc `v0.10.20+65efd5b93 (2026-11-05)`，moon 和 moonrun `0.1.20261104 (940aa18)`。安装或更新按[官方说明](https://www.moonbitlang.com/download/)操作，并随验证结果保留 `moon version --all`。核心支持 Wasm、Wasm GC、JS 和 Native，`src/bridge/browser` 仅支持 JS。CI 在推送、拉取请求及每周任务中使用官方当前 SDK，检查各核心后端的检查、发布构建、测试及 CLI 示例，并执行网页与 geo 桥接测试和生产构建。
+2026-11-30 迁移使用 moonc `v1.0.0-rc1+3c0520448 (2026-11-26)`，moon 和 moonrun `0.1.20261126 (ccd306a)`，安装或更新按[官方说明](https://www.moonbitlang.com/download/)操作。[1.0 公告](https://www.moonbitlang.com/blog/moonbit-1-0-rc)明确当前发布的是 RC1。核心支持 Wasm、Wasm GC、JS 和 Native，`src/bridge/browser` 仅支持 JS。CI 检查各核心后端的检查、发布构建、测试及 CLI 示例，并执行网页／geo 桥接测试和生产构建；Wasm 任务额外检查格式及生成接口。
 
 0.2.4 移除了 JS 结果收集对旧 `Array` 内部布局的依赖。两套桥接在 JS 边界使用 `FixedArray`，显式转换为独立持有的 MoonBit／宿主数组。网页输入转换计入构建耗时，结果转换计入查询耗时。历史 Benchmark 保留原有编译器与桥接元数据；固定的 geo 0.1.3 及网页锁定依赖无需升级即可兼容。
 
-最低版本仍支持 0.10.18，因此源码保留类型末尾的 `derive(...)`。新编译器会提示弃用，但 0.10.18 尚未实现替代的 `#derive(...)` 属性。共享源码使用 0.10.18 格式化；新版格式化器会迁移此语法，使用前须明确调整最低版本。新编译器可能在 `.mbti` 中以属性展示派生信息，不改变公开 API。
+使用 1.0 SDK 格式化。源码改用类型声明上方的 `#derive(...)`，两套 JS 桥接使用 `pkgtype(kind: "foreign_library")` 和 `#export_name`，替换 `link.js.exports`；修改包装函数时保持导出名称不变。库 0.3.0 提高编译器最低要求，仍使用 1.0 之前编译器的项目请保留 0.2.4。历史编译器和 Benchmark 记录保持原样。
 
 ## 扩展 Benchmark
 

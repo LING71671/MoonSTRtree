@@ -8,11 +8,11 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="docs/zh/README.md">中文</a> | <a href="https://ling71671.github.io/MoonSTRtree/">Live showcase</a> | <a href="#quick-start">Quick start</a> | <a href="docs/en/API_SPECIFICATION.md">API</a> | <a href="docs/en/ARCHITECTURE.md">Architecture</a></p>
 
-Requires **moonc 0.10.18 or newer**. Run `moonc -v` to check the compiler rather than the `moon` CLI version.
+Requires **MoonBit 1.0 RC1 or newer** (`moonc >= 1.0.0-rc1`). Run `moon version --all` to inspect the compiler and CLI together. The [official 1.0 announcement](https://www.moonbitlang.com/blog/moonbit-1-0-rc) currently describes a release candidate; this project targets that compiler.
 
-Verified on 2026-11-11 with **moonc 0.10.20** (`65efd5b93`, 2026-11-05) and **moon / moonrun 0.1.20261104** (`940aa18`). The 0.10.18 minimum is also tested. Full `moon version --all` output and command results are retained in the [compatibility record](docs/en/VALIDATION.md#toolchain-compatibility-2026-11-11).
+The 0.3.0 migration uses **moonc v1.0.0-rc1+3c0520448** (2026-11-26) and **moon / moonrun 0.1.20261126** (`ccd306a`). Source uses `#derive` attributes and explicit foreign-library exports. Public MoonBit API names and JS export names are preserved. For a pre-1.0 compiler, keep library version 0.2.4; earlier verification records remain in [validation](docs/en/VALIDATION.md).
 
-Use **0.2.4** with the current SDK: it fixes JS queries that fail in 0.2.3 after the compiler's array layout change. The core supports Wasm, Wasm GC, JavaScript and Native; the browser bridge targets JavaScript only. Windows Native requires Visual Studio C++ tools and the Windows SDK; see [setup](docs/en/DEVELOPMENT.md#native-on-windows).
+The core supports Wasm, Wasm GC, JavaScript and Native; the browser bridge targets JavaScript only. Windows Native requires Visual Studio C++ tools and the Windows SDK; see [setup](docs/en/DEVELOPMENT.md#native-on-windows).
 
 ## Quick start
 
@@ -23,10 +23,10 @@ moon check
 moon run cmd/main --target js
 ```
 
-These commands verify the source checkout and run the CLI using the same package. To add 0.2.4 to an existing MoonBit project:
+These commands verify the source checkout and run the CLI using the same package. To add 0.3.0 to an existing MoonBit project:
 
 ```powershell
-moon add LING71671/moon_strtree@0.2.4
+moon add LING71671/moon_strtree@0.3.0
 ```
 
 Consumers use the following alias in their `moon.pkg`:

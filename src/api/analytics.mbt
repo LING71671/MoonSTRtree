@@ -1,30 +1,33 @@
 ///|
 /// Result of spatial density-based clustering (DBSCAN).
+#derive(Eq, Debug, Default)
 pub struct ClusterResult {
   labels : Array[Int32]
   num_clusters : Int32
   num_noise : Int32
   cluster_sizes : Array[Int32]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// A discrete 2D spatial grid cell with item density count and bounding rectangle.
+#derive(Eq, Debug, Default)
 pub struct GridCell {
   col : Int32
   row : Int32
   count : Int32
   bounds : Rect
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Aggregated spatial grid density summary and hotspot metrics.
+#derive(Eq, Debug, Default)
 pub struct GridDensitySummary {
   cells : Array[GridCell]
   total_cells : Int32
   max_density : Int32
   avg_density : Double
   hotspot_cells : Array[GridCell]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Performs spatial index-accelerated Density-Based Spatial Clustering of Applications with Noise (DBSCAN).
@@ -98,13 +101,14 @@ pub fn StrTree3D::dbscan(
 
 ///|
 /// DBSCAN result aligned with item_ids instead of allocating up to the largest user ID.
+#derive(Eq, Debug, Default)
 pub struct CompactClusterResult {
   item_ids : Array[Int32]
   labels : Array[Int32]
   num_clusters : Int32
   num_noise : Int32
   cluster_sizes : Array[Int32]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 fn map_compact_cluster(

@@ -1,11 +1,12 @@
 ///|
 /// Axis-Aligned Bounding Box (AABB) in continuous 2D space.
+#derive(Eq, Debug, Default)
 pub struct Rect {
   min_x : Double
   min_y : Double
   max_x : Double
   max_y : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new normalized Rect where min_x <= max_x and min_y <= max_y.

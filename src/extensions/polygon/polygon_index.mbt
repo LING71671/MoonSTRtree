@@ -16,10 +16,11 @@
 /// A packed spatial index managing collections of 2D polygonal planar shapes.
 /// Wraps an underlying @tree.StrTree index over polygon bounding envelopes,
 /// supporting rapid spatial window queries and Sutherland-Hodgman tile clipping.
+#derive(Eq, Debug, Default)
 pub struct StrPolygonIndex {
   tree : @tree.StrTree
   polygons : Array[Polygon2D]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed StrPolygonIndex from an array of 2D polygons and optional node capacity.

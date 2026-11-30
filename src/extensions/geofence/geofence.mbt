@@ -14,11 +14,12 @@
 
 ///|
 /// Discrete transition event emitted when an entity crosses or resides within a geofence.
+#derive(Eq, Debug)
 pub(all) enum GeofenceEvent {
   Enter(Int32, Int32)
   Exit(Int32, Int32)
   Stay(Int32, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Formats geofence transition event.
@@ -55,11 +56,12 @@ pub fn GeofenceEvent::fence_id(self : GeofenceEvent) -> Int32 {
 
 ///|
 /// State tracker monitoring moving entity positions against a spatial index of geofences.
+#derive(Eq, Debug, Default)
 pub struct GeofenceMonitor {
   fence_tree : @tree.StrTree
   tracked_item_ids : Array[Int32]
   tracked_fences : Array[Array[Int32]]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Instantiates a new GeofenceMonitor indexing the supplied geofence bounding boxes.

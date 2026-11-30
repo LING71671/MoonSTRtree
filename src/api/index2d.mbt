@@ -1,5 +1,6 @@
 ///|
 /// Comprehensive structural and memory diagnostics for a packed StrTree.
+#derive(Eq, Debug, Default)
 pub struct TreeStats {
   num_items : Int32
   num_nodes : Int32
@@ -10,13 +11,14 @@ pub struct TreeStats {
   branch_nodes : Int32
   total_edges : Int32
   estimated_memory_bytes : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Packed 2D spatial index tree with contiguous flat array storage.
+#derive(Eq, Debug, Default)
 pub struct StrTree {
   priv inner : @tree.StrTree
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed StrTree from an array of (Rect, ID) pairs and optional node capacity.
@@ -217,9 +219,10 @@ pub fn StrTree::spatial_join_predicate(
 
 ///|
 /// Raw contiguous array buffers of a packed StrTree for persistence with independently owned array copies.
+#derive(Eq, Debug, Default)
 pub struct FlatBuffers {
   priv inner : @tree.FlatBuffers
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Exports raw contiguous array buffers for serialization.

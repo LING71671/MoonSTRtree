@@ -1,11 +1,12 @@
 ///|
 /// A timestamped 2D trajectory waypoint coordinate.
+#derive(Eq, Debug, Default)
 pub struct TrajectoryPoint {
   x : Double
   y : Double
   t : Double
   track_id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Creates a new timestamped trajectory waypoint.
@@ -20,6 +21,7 @@ pub fn TrajectoryPoint::new(
 
 ///|
 /// A directed 2D trajectory segment connecting two consecutive waypoints in spacetime.
+#derive(Eq, Debug, Default)
 pub struct TrajectorySegment {
   p0_x : Double
   p0_y : Double
@@ -29,7 +31,7 @@ pub struct TrajectorySegment {
   p1_t : Double
   track_id : Int32
   segment_id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Creates a new directed trajectory segment with track and segment IDs.
@@ -118,9 +120,10 @@ pub fn TrajectorySegment::interpolate_position(
 
 ///|
 /// Spatiotemporal sliding-window trajectory segment index.
+#derive(Eq, Debug, Default)
 pub struct TrajectoryWindowIndex {
   priv inner : @trajectory.TrajectoryWindowIndex
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a TrajectoryWindowIndex from an array of TrajectorySegments.
@@ -211,13 +214,14 @@ pub fn TrajectoryWindowIndex::num_segments(
 
 ///|
 /// Metrics and decimated point collection resulting from trajectory simplification.
+#derive(Eq, Debug, Default)
 pub struct TrajectorySimplificationResult {
   points : Array[TrajectoryPoint]
   original_count : Int32
   simplified_count : Int32
   compression_ratio : Double
   max_error : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Simplifies a 2D trajectory waypoint sequence using Douglas-Peucker algorithm with tolerance epsilon.
@@ -273,9 +277,10 @@ pub fn simplify_trajectory_spatiotemporal(
 
 ///|
 /// Online streaming trajectory compressor performing real-time decimation against error tolerance.
+#derive(Eq, Debug)
 pub struct StreamingTrajectoryCompressor {
   priv inner : @trajectory.StreamingTrajectoryCompressor
-} derive(Eq, Debug)
+}
 
 ///|
 /// Instantiates an online trajectory compressor with error bound epsilon and optional SED calculation.

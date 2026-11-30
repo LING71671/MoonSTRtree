@@ -1,5 +1,6 @@
 ///|
 /// Triangle represented by three 3D vertices in continuous space.
+#derive(Eq, Debug, Default)
 pub struct Triangle3D {
   p0_x : Double
   p0_y : Double
@@ -10,7 +11,7 @@ pub struct Triangle3D {
   p2_x : Double
   p2_y : Double
   p2_z : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Converts to internal geometry primitive.
@@ -99,9 +100,10 @@ pub fn Triangle3D::intersects_segment(
 
 ///|
 /// Packed 3D spatial index for polygonal triangle meshes with accelerated ray-tracing and segment intersection.
+#derive(Eq, Debug, Default)
 pub struct StrMeshTree3D {
   priv inner : @tree.StrMeshTree3D
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed 3D mesh index from an array of Triangle3D primitives.

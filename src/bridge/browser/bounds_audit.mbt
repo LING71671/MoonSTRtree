@@ -1,6 +1,7 @@
 ///|
 /// Separate bounds audit, outside query timing. Internal bounds are encoded as
 /// [minX, minY, maxX, maxY, depth, retained]. Rejected branches are not descended.
+#export_name("query_bounds")
 pub fn query_bounds(
   tree : @tree.StrTree,
   x1 : Double,

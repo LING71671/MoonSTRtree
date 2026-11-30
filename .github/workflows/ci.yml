@@ -32,6 +32,12 @@ jobs:
         run: |
           moon version --all
           node playground/scripts/check-toolchain.mjs
+      - name: Verify source formatting and interfaces
+        if: matrix.target == 'wasm'
+        run: |
+          moon fmt --check
+          moon info
+          git diff --exit-code -- '*.mbti'
       - name: Check
         run: moon check --target ${{ matrix.target }}
       - name: Build

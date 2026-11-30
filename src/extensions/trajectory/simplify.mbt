@@ -14,13 +14,14 @@
 
 ///|
 /// Metrics and decimated point collection resulting from trajectory simplification.
+#derive(Eq, Debug, Default)
 pub struct TrajectorySimplificationResult {
   points : Array[TrajectoryPoint]
   original_count : Int32
   simplified_count : Int32
   compression_ratio : Double
   max_error : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Calculates perpendicular distance from point (px, py) to line segment (x1, y1) -> (x2, y2).

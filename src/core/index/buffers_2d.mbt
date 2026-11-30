@@ -1,5 +1,6 @@
 ///|
 /// Raw contiguous array buffers of a packed StrTree for persistence with independently owned array copies.
+#derive(Eq, Debug, Default)
 pub struct FlatBuffers {
   boxes_min_x : Array[Double]
   boxes_min_y : Array[Double]
@@ -13,7 +14,7 @@ pub struct FlatBuffers {
   node_capacity : Int32
   num_items : Int32
   height : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Exports raw contiguous array buffers.

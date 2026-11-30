@@ -1,5 +1,6 @@
 ///|
 /// Packed 4D spatiotemporal index tree with contiguous flat array storage.
+#derive(Eq, Debug, Default)
 pub struct StrTree4D {
   priv boxes_min_x : Array[Double]
   priv boxes_min_y : Array[Double]
@@ -19,4 +20,4 @@ pub struct StrTree4D {
   priv height : Int32
   priv node_capacity : Int32
   priv root_index : Int32
-} derive(Eq, Debug, Default)
+}

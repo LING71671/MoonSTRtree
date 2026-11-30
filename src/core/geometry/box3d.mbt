@@ -1,5 +1,6 @@
 ///|
 /// Axis-Aligned Bounding Box (AABB) in continuous 3D space.
+#derive(Eq, Debug, Default)
 pub struct Box3D {
   min_x : Double
   min_y : Double
@@ -7,7 +8,7 @@ pub struct Box3D {
   max_x : Double
   max_y : Double
   max_z : Double
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Constructs a new normalized Box3D where min <= max along all 3 axes.

@@ -1,5 +1,6 @@
 ///|
 /// Browser host boundary. JavaScript passes coordinates; MoonBit owns the index.
+#export_name("build_index")
 pub fn build_index(
   coordinates : FixedArray[Double],
   capacity : Int32,
@@ -11,6 +12,7 @@ pub fn build_index(
 }
 
 ///|
+#export_name("query_range")
 pub fn query_range(
   tree : @tree.StrTree,
   x1 : Double,
@@ -22,6 +24,7 @@ pub fn query_range(
 }
 
 ///|
+#export_name("query_point")
 pub fn query_point(
   tree : @tree.StrTree,
   x : Double,
@@ -31,6 +34,7 @@ pub fn query_point(
 }
 
 ///|
+#export_name("query_knn")
 pub fn query_knn(
   tree : @tree.StrTree,
   x : Double,
@@ -41,6 +45,7 @@ pub fn query_knn(
 }
 
 ///|
+#export_name("query_segment")
 pub fn query_segment(
   tree : @tree.StrTree,
   x1 : Double,
@@ -52,6 +57,7 @@ pub fn query_segment(
 }
 
 ///|
+#export_name("query_circle")
 pub fn query_circle(
   tree : @tree.StrTree,
   x : Double,
@@ -63,6 +69,7 @@ pub fn query_circle(
 
 ///|
 /// Numeric payload estimates exclude runtime overhead and temporary allocations.
+#export_name("index_stats")
 pub fn index_stats(tree : @tree.StrTree) -> FixedArray[Double] {
   let nodes = tree.num_nodes()
   let mut branches = 0
@@ -89,6 +96,7 @@ pub fn index_stats(tree : @tree.StrTree) -> FixedArray[Double] {
 
 ///|
 /// Each internal MBR is encoded as [minX, minY, maxX, maxY, depth].
+#export_name("index_boxes")
 pub fn index_boxes(tree : @tree.StrTree) -> FixedArray[Double] {
   let boxes : Array[Double] = []
   if tree.num_items() == 0 {

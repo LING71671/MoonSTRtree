@@ -4,25 +4,10 @@ import {
   "totto2727/geo/geo/2d/type" @geo_type,
 }
 
+pkgtype(kind: "foreign_library")
+
 supported_targets = "js"
 
 options(
-  link: {
-    "js": {
-      "format": "esm",
-      "exports": [
-        "build_moon",
-        "build_geo",
-        "range_moon",
-        "range_geo",
-        "point_moon",
-        "point_geo",
-        "knn_moon",
-        "knn_geo",
-        "circle_moon",
-        "circle_geo",
-        "segment_moon",
-      ],
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

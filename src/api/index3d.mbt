@@ -1,5 +1,6 @@
 ///|
 /// Diagnostic statistics for a packed 3D StrTree.
+#derive(Eq, Debug, Default)
 pub struct TreeStats3D {
   num_items : Int32
   num_nodes : Int32
@@ -10,13 +11,14 @@ pub struct TreeStats3D {
   branch_nodes : Int32
   total_edges : Int32
   estimated_memory_bytes : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Packed 3D spatial index tree with contiguous flat array storage.
+#derive(Eq, Debug, Default)
 pub struct StrTree3D {
   priv inner : @tree.StrTree3D
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed 3D StrTree from an array of (Box3D, ID) pairs and optional node capacity.
@@ -198,9 +200,10 @@ pub fn StrTree3D::query_with_predicate(
 
 ///|
 /// Raw contiguous array buffers of a packed StrTree3D for persistence with independently owned array copies.
+#derive(Eq, Debug, Default)
 pub struct FlatBuffers3D {
   priv inner : @tree.FlatBuffers3D
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Exports raw contiguous array buffers from StrTree3D.

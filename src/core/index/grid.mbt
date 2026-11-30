@@ -1,21 +1,23 @@
 ///|
 /// A discrete 2D spatial grid cell with item density count and bounding rectangle.
+#derive(Eq, Debug, Default)
 pub struct GridCell {
   col : Int32
   row : Int32
   count : Int32
   bounds : @geometry.Rect
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Aggregated spatial grid density summary and hotspot metrics.
+#derive(Eq, Debug, Default)
 pub struct GridDensitySummary {
   cells : Array[GridCell]
   total_cells : Int32
   max_density : Int32
   avg_density : Double
   hotspot_cells : Array[GridCell]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Partitions spatial items into uniform rectangular grid cells and computes density distribution.

@@ -14,12 +14,13 @@
 
 ///|
 /// A timestamped 2D trajectory waypoint coordinate.
+#derive(Eq, Debug, Default)
 pub struct TrajectoryPoint {
   x : Double
   y : Double
   t : Double
   track_id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Creates a new timestamped trajectory waypoint.
@@ -34,6 +35,7 @@ pub fn TrajectoryPoint::new(
 
 ///|
 /// A directed 2D trajectory segment connecting two consecutive waypoints in spacetime.
+#derive(Eq, Debug, Default)
 pub struct TrajectorySegment {
   p0_x : Double
   p0_y : Double
@@ -43,7 +45,7 @@ pub struct TrajectorySegment {
   p1_t : Double
   track_id : Int32
   segment_id : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Creates a new directed trajectory segment with track and segment IDs.
@@ -155,10 +157,11 @@ pub fn TrajectorySegment::interpolate_position(
 
 ///|
 /// Spatiotemporal sliding-window trajectory segment index.
+#derive(Eq, Debug, Default)
 pub struct TrajectoryWindowIndex {
   tree : @tree.StrTree
   segments : Array[TrajectorySegment]
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a TrajectoryWindowIndex from an array of TrajectorySegments.

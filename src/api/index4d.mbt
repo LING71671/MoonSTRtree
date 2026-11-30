@@ -1,5 +1,6 @@
 ///|
 /// Diagnostic statistics for a packed 4D StrTree.
+#derive(Eq, Debug, Default)
 pub struct TreeStats4D {
   num_items : Int32
   num_nodes : Int32
@@ -10,13 +11,14 @@ pub struct TreeStats4D {
   branch_nodes : Int32
   total_edges : Int32
   estimated_memory_bytes : Int32
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Packed 4D spatiotemporal index tree with contiguous flat array storage.
+#derive(Eq, Debug, Default)
 pub struct StrTree4D {
   priv inner : @tree.StrTree4D
-} derive(Eq, Debug, Default)
+}
 
 ///|
 /// Builds a packed 4D StrTree from an array of (Box4D, ID) pairs and optional node capacity.
