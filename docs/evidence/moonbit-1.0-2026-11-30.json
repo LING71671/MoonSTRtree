@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "scope": "MoonBit 1.0 RC1 source/toolchain/CI migration and actual 0.3.0 registry publication",
+  "sourceCommit": "b2cfe046aaae2aa41238e746d44db8cb213f4885",
+  "previousSource": "88f1d3074533bc6ede306d55af150a0eba11a8be",
+  "libraryVersion": "0.3.0",
+  "compiler": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "minimumCompiler": "1.0.0-rc1",
+  "toolchainCommand": "moon version --all",
+  "toolchainOutput": [
+    "moon 0.1.20261126 (ccd306a 2026-11-26) A:\\DevEnv\\SDKs\\MoonBit\\1.0-rc\\bin\\moon.exe",
+    "moonc v1.0.0-rc1+3c0520448 (2026-11-26) A:\\DevEnv\\SDKs\\MoonBit\\1.0-rc\\bin\\moonc.exe",
+    "moonrun 0.1.20261126 (ccd306a 2026-11-26) A:\\DevEnv\\SDKs\\MoonBit\\1.0-rc\\bin\\moonrun.exe"
+  ],
+  "officialAnnouncement": "https://www.moonbitlang.com/blog/moonbit-1-0-rc",
+  "releaseStage": "1.0 release candidate; verified binary is RC1",
+  "coreSha256": "fed708afd5c3f6c839c5c8695317dc976afe71164fb9d7f12b00ee63bdcd1b54",
+  "environment": {
+    "node": "22.22.1",
+    "v8": "12.4.254.21-node.35",
+    "platform": "win32",
+    "arch": "x64",
+    "bun": "1.3.14",
+    "pnpm": "11.14.0",
+    "windowsNative": "MSVC BuildTools 14.44.35207 and Windows SDK in a process-local developer environment"
+  },
+  "changes": [
+    "60 type declarations migrated to #derive",
+    "JS browser and comparator packages use foreign_library and #export_name",
+    "CLI/browser SDK selection aligned with 1.0 RC1",
+    "Compiler floor gate covers RC/final version strings and rejects earlier prereleases",
+    "CI checks formatting and generated public interfaces"
+  ],
+  "interfaces": {
+    "unchangedGeneratedFiles": 13,
+    "status": "unchanged from previous source"
+  },
+  "exports": [
+    {
+      "manifest": "src/bridge/browser/moon.pkg",
+      "artifact": "playground/src/.generated/moon-engine.js",
+      "count": 23,
+      "names": [
+        "build_index",
+        "build_index_3d",
+        "build_index_4d",
+        "index_boxes",
+        "index_boxes_3d",
+        "index_boxes_4d",
+        "index_stats",
+        "index_stats_3d",
+        "index_stats_4d",
+        "query_bounds",
+        "query_circle",
+        "query_knn",
+        "query_knn_3d",
+        "query_point",
+        "query_point_3d",
+        "query_point_4d",
+        "query_range",
+        "query_range_3d",
+        "query_range_4d",
+        "query_segment",
+        "query_segment_3d",
+        "query_sphere",
+        "query_time_slice"
+      ]
+    },
+    {
+      "manifest": "playground/benchmarks/moonbit/moon.pkg",
+      "artifact": "playground/.bench/geo-engine/engine.mjs",
+      "count": 11,
+      "names": [
+        "build_geo",
+        "build_moon",
+        "circle_geo",
+        "circle_moon",
+        "knn_geo",
+        "knn_moon",
+        "point_geo",
+        "point_moon",
+        "range_geo",
+        "range_moon",
+        "segment_moon"
+      ]
+    }
+  ],
+  "core": [
+    {
+      "target": "wasm",
+      "check": {
+        "command": "moon check --target wasm",
+        "exitCode": 0
+      },
+      "releaseBuild": {
+        "command": "moon build --target wasm --release",
+        "exitCode": 0
+      },
+      "test": {
+        "command": "moon test --target wasm",
+        "exitCode": 0
+      },
+      "passed": 118,
+      "failed": 0,
+      "example": {
+        "command": "moon run cmd/main --target wasm",
+        "exitCode": 0
+      }
+    },
+    {
+      "target": "wasm-gc",
+      "check": {
+        "command": "moon check --target wasm-gc",
+        "exitCode": 0
+      },
+      "releaseBuild": {
+        "command": "moon build --target wasm-gc --release",
+        "exitCode": 0
+      },
+      "test": {
+        "command": "moon test --target wasm-gc",
+        "exitCode": 0
+      },
+      "passed": 118,
+      "failed": 0,
+      "example": {
+        "command": "moon run cmd/main --target wasm-gc",
+        "exitCode": 0
+      }
+    },
+    {
+      "target": "js",
+      "check": {
+        "command": "moon check --target js",
+        "exitCode": 0
+      },
+      "releaseBuild": {
+        "command": "moon build --target js --release",
+        "exitCode": 0
+      },
+      "test": {
+        "command": "moon test --target js",
+        "exitCode": 0
+      },
+      "passed": 118,
+      "failed": 0,
+      "example": {
+        "command": "moon run cmd/main --target js",
+        "exitCode": 0
+      }
+    },
+    {
+      "target": "native",
+      "check": {
+        "command": "moon check --target native",
+        "exitCode": 0
+      },
+      "releaseBuild": {
+        "command": "moon build --target native --release",
+        "exitCode": 0
+      },
+      "test": {
+        "command": "moon test --target native",
+        "exitCode": 0
+      },
+      "passed": 118,
+      "failed": 0,
+      "example": {
+        "command": "moon run cmd/main --target native",
+        "exitCode": 0
+      }
+    }
+  ],
+  "browser": {
+    "install": {
+      "command": "pnpm install --frozen-lockfile",
+      "exitCode": 0
+    },
+    "test": {
+      "command": "pnpm test",
+      "exitCode": 0
+    },
+    "passed": 102,
+    "assertions": 651,
+    "failed": 0,
+    "productionBuild": {
+      "command": "pnpm build",
+      "exitCode": 0
+    }
+  },
+  "comparator": {
+    "module": "totto2727/geo",
+    "version": "0.1.3",
+    "transitiveX": "0.5.1",
+    "passed": 5,
+    "assertions": 405,
+    "failed": 0,
+    "test": {
+      "command": "pnpm test:geo",
+      "exitCode": 0
+    },
+    "resolution": "current local MoonSTRtree via isolated moon.work; pinned external comparator"
+  },
+  "minimumCompilerCheck": {
+    "actualPre1Compiler": "0.10.20",
+    "result": "rejected with expected minimum-version error",
+    "boundaryTests": 2
+  },
+  "publication": {
+    "module": "LING71671/moon_strtree",
+    "version": "0.3.0",
+    "publisher": "LING71671",
+    "command": "moon publish",
+    "serverStatus": "200 OK",
+    "createdAt": "2026-11-30T03:26:41.589529+00:00",
+    "credentialSource": "Owner-specific environment token; values excluded"
+  },
+  "registry": {
+    "module": "LING71671/moon_strtree",
+    "version": "0.3.0",
+    "yanked": false,
+    "yanked_reason": null,
+    "latest_version": "0.3.0",
+    "metadata": {
+      "name": "LING71671/moon_strtree",
+      "version": "0.3.0",
+      "readme": "README.md",
+      "repository": "https://github.com/LING71671/MoonSTRtree",
+      "license": "Apache-2.0",
+      "keywords": [
+        "spatial-index",
+        "strtree",
+        "rtree",
+        "geometry",
+        "gis",
+        "bounding-box"
+      ],
+      "preferred-target": "wasm",
+      "description": "STR-packed 2D, 3D and 4D spatial indexes with geometry and trajectory extensions for MoonBit",
+      "checksum": "1c6578a209458b8dc3b6a772d064ceb4272f74e4b208a05264bd8ea3a8af982c",
+      "created_at": "2026-11-30T03:26:41.589529+00:00"
+    },
+    "versions": [
+      {
+        "version": "0.3.0",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "version": "0.2.4",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "version": "0.2.3",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "version": "0.2.2",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "version": "0.2.1",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "version": "0.2.0",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "downloads": 123
+  },
+  "archive": {
+    "version": "0.3.0",
+    "sha256": "1c6578a209458b8dc3b6a772d064ceb4272f74e4b208a05264bd8ea3a8af982c",
+    "bytes": 457059,
+    "files": 147,
+    "registryAndLocalChecksumMatched": true,
+    "privateLocalFilesAbsent": true,
+    "unchangedInterfaceFiles": 13
+  },
+  "consumer": {
+    "resolution": "Fresh module; moon update then moon add LING71671/moon_strtree@0.3.0; no local paths or workspace overrides",
+    "compiler": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+    "checks": [
+      {
+        "target": "js",
+        "command": "moon run . --target js",
+        "status": "passed",
+        "results": [
+          "2D range/point/nearest/restoration: passed",
+          "3D multilevel nearest: passed",
+          "4D time filtering and 64 coincident objects: passed"
+        ]
+      },
+      {
+        "target": "wasm",
+        "command": "moon run . --target wasm",
+        "status": "passed",
+        "results": [
+          "2D range/point/nearest/restoration: passed",
+          "3D multilevel nearest: passed",
+          "4D time filtering and 64 coincident objects: passed"
+        ]
+      }
+    ]
+  },
+  "ci": {
+    "conclusion": "success",
+    "headSha": "b2cfe046aaae2aa41238e746d44db8cb213f4885",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "Browser / integration and production build"
+      },
+      {
+        "conclusion": "success",
+        "name": "Core / wasm-gc"
+      },
+      {
+        "conclusion": "success",
+        "name": "Core / native"
+      },
+      {
+        "conclusion": "success",
+        "name": "Core / js"
+      },
+      {
+        "conclusion": "success",
+        "name": "Core / wasm"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/LING71671/MoonSTRtree/actions/runs/46346985834"
+  },
+  "pages": {
+    "conclusion": "success",
+    "headSha": "b2cfe046aaae2aa41238e746d44db8cb213f4885",
+    "status": "completed",
+    "url": "https://github.com/LING71671/MoonSTRtree/actions/runs/46347048846"
+  },
+  "artifacts": {
+    "raw": "moonbit-1.0-2026-11-30.json.logs.ndjson.gz",
+    "logCount": 39,
+    "uncompressedSha256": "2cdabf8557335e477e9a0712619a7c7939d755c24d1385e856592a1a0022d8bd",
+    "gzipSha256": "d97541d58247fe36f8c38e4834842c90fd427f6400171799403cd26deb2492c9"
+  },
+  "historicalMeasurements": "Original benchmark artifacts retain their measured compiler, source and bridge versions. No new performance scores were produced.",
+  "migration": "Use library 0.2.4 when retaining a pre-1.0 compiler. Library 0.3.0 targets MoonBit 1.0 RC1 or newer."
+}

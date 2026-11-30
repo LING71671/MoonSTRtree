@@ -6,6 +6,8 @@ The current checkpoint targets MoonBit 1.0 RC1 and was checked on Windows on 202
 
 ## MoonBit 1.0 RC1 alignment, 2026-11-30
 
+The [migration and publication evidence](../evidence/moonbit-1.0-2026-11-30.json) and [39 retained logs](../evidence/moonbit-1.0-2026-11-30.json.logs.ndjson.gz) record the actual toolchain, command results and registry installation. Verified and published source is `b2cfe046aaae2aa41238e746d44db8cb213f4885`; its [CI](https://github.com/LING71671/MoonSTRtree/actions/runs/46346985834) and [Pages deployment](https://github.com/LING71671/MoonSTRtree/actions/runs/46347048846) succeed. All five CI jobs record the same RC1 compiler on Ubuntu.
+
 Version 0.3.0 targets `moonc v1.0.0-rc1+3c0520448 (2026-11-26)`, with moon/moonrun `0.1.20261126 (ccd306a 2026-11-26)`. The [official announcement](https://www.moonbitlang.com/blog/moonbit-1-0-rc) identifies this as a release candidate. The minimum compiler is now `1.0.0-rc1`; 0.2.4 retains the earlier compiler compatibility.
 
 All four declared core targets — Wasm, Wasm GC, JS and Native — pass checking, release builds, all 118 tests and the CLI example. Browser tests pass 102 cases / 651 assertions; the compiled geo 0.1.3 bridge passes five cases / 405 assertions; the locked dependency install and production build pass. The actual 0.10.20 SDK is rejected by the new build gate. Two gate tests cover RC1, later RC/final version strings, earlier prereleases and unrecognized output.
@@ -13,6 +15,8 @@ All four declared core targets — Wasm, Wasm GC, JS and Native — pass checkin
 The formatter migrates 60 type declarations to `#derive`. Both JS bridge packages now declare `pkgtype(kind: "foreign_library")` and use source-level `#export_name`, preserving the 23 browser and 11 comparison entry points. The root public `.mbti` interfaces remain unchanged. Root JS checking reports no warnings after migration. Neither core runtime dependencies nor the pinned geo 0.1.3 / x 0.5.1 comparison dependencies need upgrading. The browser bridge remains JS-only; Windows Native uses the existing process-local MSVC setup.
 
 CI continues testing the official current SDK and enforcing the compiler minimum, and now also checks `moon fmt --check` plus regenerated public interfaces. The local browser SDK configuration was moved from 0.10.20 to 1.0 RC1, so CLI and browser builds use the same compiler. Earlier benchmark artifacts retain their original compiler and bridge hashes; this migration does not generate new performance scores.
+
+Library 0.3.0 was published with `moon publish` as LING71671. The actual registry archive is 457,059 bytes / 147 files, SHA-256 `1c6578a209458b8dc3b6a772d064ceb4272f74e4b208a05264bd8ea3a8af982c`, matching the local published ZIP and registry metadata. Thirteen generated interface files remain unchanged from 0.2.4, and runtime module inspection confirms both JS export sets are preserved. A fresh registry consumer with no local path or workspace override passes the public 2D range/point/nearest/restoration, multilevel 3D nearest and 4D time/coincident-object assertions on both JS and Wasm.
 
 ## 0.2.4 registry publication, 2026-11-11
 

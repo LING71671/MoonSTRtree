@@ -4,6 +4,8 @@
 
 ## 0.3.0 — 2026-11-30
 
+- Publish as LING71671 to mooncakes.io and verify a fresh JS/Wasm registry consumer with the 1.0 RC1 compiler. Retain matching archive checksums and exact-source CI/Pages results.
+
 - Target MoonBit 1.0 RC1 (`v1.0.0-rc1+3c0520448`); raise the compiler minimum to `1.0.0-rc1`. Keep 0.2.4 available for projects using pre-1.0 compilers.
 - Migrate 60 type declarations to `#derive` attributes and both JS bridges to foreign-library packages with `#export_name`. Preserve the public MoonBit interfaces and all 23 browser / 11 comparison export names.
 - Validate four core backends, CLI examples, browser integration, the pinned geo bridge and production build. Add compiler-version boundary tests and CI formatting/interface checks. Historical benchmark measurements remain unchanged.
